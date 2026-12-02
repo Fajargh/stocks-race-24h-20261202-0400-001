@@ -198,7 +198,7 @@ class Bot:
                                    "client_id": self.next_id("t", symbol),
                                    "qty": qty, "max_slippage_bps": MAX_SLIP_BPS})
                     sleeve.half = True
-            if close <= sleeve.peak * (1 - p["trail"]) or r120 < p["exit_ret"]:
+            elif close <= sleeve.peak * (1 - p["trail"]) or r120 < p["exit_ret"]:
                 if sleeve.qty > 0:
                     orders.append({"side": "sell", "symbol": symbol,
                                    "client_id": self.next_id("t", symbol),
