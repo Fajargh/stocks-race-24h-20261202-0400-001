@@ -156,11 +156,14 @@ class Bot:
                 continue
             sleeve = self.trend.get(symbol)
             if sleeve is None:
-                if len(self.closes[symbol]) < ENTRY_W:
+                if len(self.closes[symbol]) < ENTRY_W + 1:
                     continue
                 if self.n - self.last_exit.get(symbol, -10 ** 9) <= COOLDOWN:
                     continue
-                high120 = max(self.highs[symbol][-ENTRY_W:])
+                # Breakout vs the 120 bars BEFORE this one: the current bar's
+                # own high is in the history already, and a close can never
+                # beat a window that includes itself.
+                high120 = max(self.highs[symbol][-ENTRY_W - 1:-1])
                 r120 = logret(close, self.close_at(symbol, ENTRY_W))
                 if close > high120 and r120 > p["thr120"]:
                     notional = int(state.equity * p["s1"])
